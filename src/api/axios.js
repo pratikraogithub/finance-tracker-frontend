@@ -41,8 +41,8 @@ api.interceptors.response.use(
                 }
 
                 // Try to refresh the access token
-                const response = await axios.post('http://localhost:8000/api/token/refresh/', {
-                    refresh: refreshToken
+                const response = await axios.post(`${BASE_URL}/api/token/refresh/`, {
+                    refresh: refreshToken,
                 });
 
                 const { access } = response.data;
