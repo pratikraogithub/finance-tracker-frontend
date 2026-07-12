@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
-import axios from "axios";
+// import axios from "axios";
+import api from "../api/axios"; // adjust the path if needed
 
 const FloatingChat = () => {
     const [open, setOpen] = useState(false);
@@ -7,7 +8,7 @@ const FloatingChat = () => {
     const [input, setInput] = useState("");
     const scrollRef = useRef(null);
 
-    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
+    // const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000"; // we dont need this line
 
     const toggleChat = () => setOpen(!open);
 
@@ -33,11 +34,9 @@ const FloatingChat = () => {
         }
 
         try {
-            const res = await axios.post(
-                `${BACKEND_URL}/api/ai-assistant/`,
-                { query: userInput },
-                { headers: { Authorization: `Bearer ${token}` } }
-            );
+            const res = await api.post("/ai-assistant/", {
+                query: userInput,
+            });
 
             const fullResponse = res.data?.response || "No response";
 
