@@ -22,6 +22,24 @@ function Login() {
         }
     };
 
+    const loginAsDemo = async () => {
+        setError('');
+
+        try {
+            const response = await api.post('token/', {
+                username: 'demo',
+                password: 'Demo@123',
+            });
+
+            localStorage.setItem('access', response.data.access);
+            localStorage.setItem('refresh', response.data.refresh);
+
+            navigate('/dashboard');
+        } catch (err) {
+            setError('Unable to login with demo account');
+        }
+    };
+
     return (
         <div
             style={{
@@ -68,6 +86,28 @@ function Login() {
 
                         <button type="submit" className="btn btn-primary w-100">Login</button>
                     </form>
+                    <hr />
+
+                    <div className="alert alert-info text-center">
+                        <h6 className="mb-2">🚀 Demo Account</h6>
+
+                        <small className="d-block">
+                            <strong>Username:</strong> demo
+                        </small>
+
+                        <small className="d-block mb-3">
+                            <strong>Password:</strong> Demo@123
+                        </small>
+
+                        <button
+                            type="button"
+                            className="btn btn-outline-primary btn-sm"
+                            onClick={loginAsDemo}
+                        >
+                            Login as Demo
+                        </button>
+                    </div>
+
                     <div className="d-flex justify-content-between align-items-center mb-3 mt-3">
                         <div className="form-check">
                             <input className="form-check-input" type="checkbox" id="rememberMe" />
